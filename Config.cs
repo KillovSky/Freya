@@ -6,9 +6,13 @@ public sealed record ServerSettings(string Url, string Username, string Password
 
 public sealed record CommandSettings(string[] Prefixes, string[] Owners, bool UnknownReply, bool FromMe = false);
 
+public sealed record UpdateSettings(int IntervalSeconds);
+
 /// <summary>Conteúdo de settings/config.json, com as variáveis IRIS_* aplicadas.</summary>
-public sealed record Config(ServerSettings Iris, CommandSettings Commands, Dictionary<string, bool> Permissions)
+public sealed record Config(ServerSettings Iris, CommandSettings Commands, Dictionary<string, bool> Permissions, UpdateSettings? Updates = null)
 {
+    public TimeSpan UpdateInterval => TimeSpan.FromSeconds(Updates?.IntervalSeconds ?? 3600);
+
     public static Config Load(string path)
     {
         var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);

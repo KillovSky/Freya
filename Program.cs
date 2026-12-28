@@ -16,6 +16,11 @@ Console.CancelKeyPress += (_, args) =>
     shutdown.Cancel();
 };
 
+if (config.UpdateInterval > TimeSpan.Zero)
+{
+    _ = UpdateChecker.WatchAsync(config.UpdateInterval, shutdown.Token);
+}
+
 var queue = Channel.CreateBounded<Message>(256);
 var workers = Enumerable.Range(0, Workers).Select(_ => Task.Run(async () =>
 {

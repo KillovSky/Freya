@@ -54,6 +54,7 @@ Ações, parâmetros e configuração: [docs/PARAMETROS.md](docs/PARAMETROS.md).
 ```
 Program.cs       fila e ciclo de vida
 Config.cs        configuração
+UpdateChecker.cs verificação de versão
 Iris/            cliente REST, eventos Socket.IO e mensagem
 Commands/        registro e comandos
 settings/   configuração e catálogo de ações
